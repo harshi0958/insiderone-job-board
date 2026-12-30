@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>Job board | Find your next opportunity</title>
+    <style>
+      :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #172033; background: #f5f7fb; }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      .shell { width: min(100% - 32px, 920px); margin: 0 auto; padding: 42px 0 64px; }
+      .hero { margin-bottom: 28px; }
+      .eyebrow { color: #5367d8; font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+      h1 { margin: 8px 0; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.045em; }
+      .subtitle { margin: 0; color: #68738a; line-height: 1.6; }
+      .panel { background: #fff; border: 1px solid #e4e8f0; border-radius: 18px; padding: 22px; box-shadow: 0 10px 30px rgb(24 39 75 / 5%); }
+      .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+      h2 { margin: 0; font-size: 1.18rem; letter-spacing: -.02em; }
+      .count { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 8px; border-radius: 999px; background: #eef0ff; color: #4658c7; font-size: .8rem; font-weight: 800; }
+      .search-wrap { margin: 0 0 18px; }
+      label { display: block; margin-bottom: 7px; color: #59647a; font-size: .85rem; font-weight: 700; }
+      input { width: 100%; min-height: 46px; border: 1px solid #dce2ed; border-radius: 11px; padding: 10px 13px; color: #172033; background: #fff; font: inherit; outline: none; }
+      input:focus { border-color: #6575e8; box-shadow: 0 0 0 3px rgb(101 117 232 / 15%); }
+      ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+      .job { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; border: 1px solid #e7eaf1; border-radius: 13px; background: #fff; }
+      .job-copy { min-width: 0; }
+      .job-title { margin: 0 0 5px; font-size: 1rem; font-weight: 800; overflow-wrap: anywhere; }
+      .job-meta { margin: 0; color: #68738a; font-size: .88rem; line-height: 1.55; }
+      .job-stipend { margin: 7px 0 0; color: #25314a; font-size: .86rem; font-weight: 700; }
+      button { flex: 0 0 auto; min-height: 39px; border: 0; border-radius: 9px; padding: 9px 14px; background: #5367d8; color: #fff; font: inherit; font-size: .86rem; font-weight: 800; cursor: pointer; transition: background .15s ease, transform .15s ease; }
+      button:hover:not(:disabled) { background: #4053c3; transform: translateY(-1px); }
+      button:focus-visible { outline: 3px solid rgb(83 103 216 / 28%); outline-offset: 2px; }
+      button:disabled { cursor: default; opacity: .65; }
+      button.secondary { border: 1px solid #e2e6ef; background: #f7f8fc; color: #48536a; }
+      button.secondary:hover:not(:disabled) { background: #edf0f7; }
+      .saved-panel { margin-top: 22px; }
+      .saved-panel .count { background: #e8f7ef; color: #187447; }
+      .empty { margin: 0; padding: 22px 12px; border: 1px dashed #dce2ed; border-radius: 12px; color: #778197; text-align: center; font-size: .9rem; }
+      .status { min-height: 22px; margin: 14px 2px 0; color: #53617a; font-size: .86rem; }
+      .status.error { color: #b42318; }
+      @media (max-width: 560px) { .shell { width: min(100% - 22px, 920px); padding-top: 28px; } .panel { padding: 16px; } .job { align-items: flex-start; flex-direction: column; } button { width: 100%; } }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div class="eyebrow">Career opportunities</div>
+        <h1>Find work that moves you forward.</h1>
+        <p class="subtitle">Explore open roles, save the ones you like, and come back to them anytime.</p>
+      </header>
+
+      <section class="panel" aria-labelledby="jobs-heading">
+        <div class="section-heading">
+          <h2 id="jobs-heading">Explore jobs</h2>
+          <span class="count" id="jobs-count">0</span>
+        </div>
+        <div class="search-wrap">
+          <label for="search">Search jobs</label>
+          <input id="search" type="search" placeholder="Search by title, company or place" autocomplete="off" />
+        </div>
+        <ul id="jobs" aria-live="polite"></ul>
+      </section>
+
+      <section class="panel saved-panel" aria-labelledby="saved-heading">
+        <div class="section-heading">
+          <h2 id="saved-heading">Saved jobs</h2>
+          <span class="count" id="saved-count">0</span>
+        </div>
+        <ul id="saved-jobs" aria-live="polite"></ul>
+      </section>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
