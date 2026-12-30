@@ -53,3 +53,16 @@ keyboard and screen-reader testing.
 AI assistance (ChatGPT) was used to help draft parts of the implementation and test
 cases. I reviewed the code, ran the automated tests, and checked the API behaviour.
 I can explain the design decisions and the request flow in the submitted code.
+
+## Demo Video
+
+Watch the application demonstration here:
+
+[**View Job Board Demo Video**](https://drive.google.com/drive/folders/1bONvu6XbeThgXrSKQfTPJzwnr5U-Kplk?usp=sharing)
+
+The demo covers:
+- Job listings and search functionality
+- Saving jobs
+- Viewing Saved Jobs
+- Removing saved jobs
+- Saved jobs persistence after page refresh
